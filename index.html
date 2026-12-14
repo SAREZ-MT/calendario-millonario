@@ -25,12 +25,12 @@
 :root{
   color-scheme:dark;
   --noche:#17110c;--tierra:#2a1b11;--madera:#241811;
-  --crema:#fbf3e2;--crema-suave:#d8cbb2;
+  --crema:#fff8ec;--crema-suave:#eadfc8;
   --oro:#b7820e;--oro-alto:#cf9f2c;--oro-claro:#f3cf72;--oro-palido:#fde7ab;
   --rojo:#a8281f;--rojo-hondo:#7f1a14;--rojo-claro:#f0958b;
-  --verde:#1e7f4f;--verde-claro:#86d9ab;
-  --vidrio:rgba(23,17,12,.74);--vidrio-hondo:rgba(0,0,0,.3);
-  --linea:rgba(243,207,114,.32);--linea-suave:rgba(251,243,226,.16);
+  --verde:#1e7f4f;--verde-claro:#86d9ab;--verde-pag:#25a065;--ambar:#f5b83d;
+  --vidrio:rgba(23,17,12,.86);--vidrio-hondo:rgba(0,0,0,.3);
+  --linea:rgba(243,207,114,.42);--linea-suave:rgba(251,243,226,.26);
   --sombra-texto:0 2px 14px rgba(0,0,0,.6);
   --f:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --tiny:url("/fondo.jpg");
@@ -80,28 +80,31 @@ h3{font-size:1.35rem}
 .pantalla span{position:absolute;left:0;right:0;top:15px;text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--oro-claro)}
 .butacas{display:grid;gap:12px}
 .fila{display:flex;justify-content:center;gap:8px}
-.butaca{appearance:none;-webkit-appearance:none;font:inherit;position:relative;flex:0 1 76px;min-width:0;height:66px;padding:0 0 10px;display:grid;place-items:center;cursor:pointer;
-  border:1px solid rgba(255,255,255,.55);background:linear-gradient(180deg,#fffaf0 0%,#eee1c4 100%);color:var(--tierra);border-radius:18px 18px 8px 8px;
+.butaca{appearance:none;-webkit-appearance:none;font:inherit;position:relative;flex:0 1 76px;min-width:0;height:68px;padding:0 0 12px;display:grid;place-items:center;align-content:center;gap:1px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  border:2px solid var(--oro-claro);background:linear-gradient(180deg,#fffaf0 0%,#eee1c4 100%);color:var(--tierra);border-radius:18px 18px 8px 8px;
   box-shadow:0 10px 20px -12px rgba(0,0,0,.9),inset 0 -3px 0 rgba(42,27,17,.08);transition:transform .15s ease,box-shadow .15s ease}
-.butaca::after{content:"";position:absolute;left:16%;right:16%;bottom:8px;height:4px;border-radius:2px;background:rgba(42,27,17,.2)}
+.butaca::after{content:"";position:absolute;left:16%;right:16%;bottom:7px;height:3px;border-radius:2px;background:rgba(42,27,17,.2)}
+.butaca .est{font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1;color:#7a5a12}
 .butaca .num{font-weight:800;font-size:clamp(1rem,4.6vw,1.3rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .butaca:hover{box-shadow:0 0 0 2px var(--oro-claro),0 10px 20px -12px rgba(0,0,0,.9)}
 .butaca:focus-visible{outline:3px solid var(--oro-claro);outline-offset:3px}
 .butaca[aria-pressed="true"]{background:linear-gradient(180deg,var(--oro-palido) 0%,var(--oro-claro) 45%,var(--oro-alto) 100%);border-color:var(--oro-palido);transform:translateY(-3px);box-shadow:0 0 0 2px var(--oro-claro),0 12px 26px -8px rgba(243,207,114,.6)}
 .butaca[aria-pressed="true"]::after{background:rgba(42,27,17,.3)}
-.butaca.vendida{background:linear-gradient(180deg,#bd3a2e 0%,var(--rojo) 55%,var(--rojo-hondo) 100%);border-color:rgba(0,0,0,.25);color:#fde9e4;cursor:not-allowed;box-shadow:0 8px 16px -12px rgba(0,0,0,.9)}
-.butaca.vendida::after{background:rgba(253,233,228,.35)}
+.butaca.vendida{background:linear-gradient(180deg,#8f2b22 0%,#6c1d17 100%);border-color:rgba(0,0,0,.35);color:#ffd9d2;cursor:not-allowed;box-shadow:none}
+.butaca.vendida .est{color:#ffb4a8}
+.butaca.vendida::after{background:rgba(253,233,228,.25)}
+.butaca[aria-pressed="true"] .est{color:var(--tierra)}
 .butaca.cargando{opacity:.55;cursor:progress;box-shadow:none}
 .butaca.mio{box-shadow:0 0 0 3px var(--oro-claro),0 8px 16px -12px rgba(0,0,0,.9)}
 .leyenda{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:.9rem;font-weight:500;color:var(--crema-suave)}
 .leyenda li{display:flex;align-items:center;gap:8px}
-.muestra{display:inline-block;width:20px;height:17px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#fffaf0,#eee1c4)}
+.muestra{display:inline-block;width:20px;height:17px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#fffaf0,#eee1c4);box-shadow:inset 0 0 0 2px var(--oro-claro)}
 .muestra.sel{background:linear-gradient(180deg,var(--oro-palido),var(--oro-alto))}
-.muestra.vend{background:linear-gradient(180deg,#bd3a2e,var(--rojo-hondo))}
+.muestra.vend{background:linear-gradient(180deg,#8f2b22,#6c1d17);box-shadow:none}
 .muestra.mio{background:linear-gradient(180deg,#bd3a2e,var(--rojo-hondo));box-shadow:0 0 0 2px var(--oro-claro)}
-.muestra.pend{background:transparent;border:2px solid var(--rojo-claro);border-radius:5px}
-.muestra.pag{background:var(--rojo);border-radius:5px}
-.muestra.lib{background:rgba(251,243,226,.1);border:1px solid var(--linea-suave);border-radius:5px}
+.muestra.pend{background:var(--ambar);border-radius:5px;box-shadow:none}
+.muestra.pag{background:var(--verde-pag);border-radius:5px;box-shadow:none}
+.muestra.lib{background:transparent;border:2px dashed var(--crema-suave);border-radius:5px;box-shadow:none}
 
 /* Ventana modal */
 .modal{width:min(480px,calc(100% - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:auto;
@@ -153,7 +156,7 @@ input[type="text"]:focus-visible,input[type="tel"]:focus-visible,input[type="pas
 .ficha dt{color:var(--crema-suave);font-size:.85rem;font-weight:600}
 .ficha dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 .liberar{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--linea-suave)}
-.tel{user-select:all;-webkit-user-select:all;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tel{-webkit-user-select:all;user-select:all;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(23,17,12,.97);border-top:3px solid var(--oro);color:var(--crema);box-shadow:0 -14px 30px -14px rgba(0,0,0,.8)}
 .barra-in{max-width:720px;margin-inline:auto;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -165,10 +168,12 @@ input[type="text"]:focus-visible,input[type="tel"]:focus-visible,input[type="pas
 body.con-barra{padding-bottom:104px}
 
 /* Panel del vendedor */
-.v-cab{padding-block:28px 6px;display:grid;justify-items:start;gap:10px}
-.v-cab h1{font-size:clamp(2rem,8.5vw,3.2rem)}
+.v-cab{padding-block:20px 4px;display:grid;justify-items:start;gap:10px}
+.v-cab h1{font-size:clamp(1.8rem,8vw,3.2rem)}
+.v-cab .acciones{width:100%;display:grid;grid-template-columns:1fr 1fr}
+.v-sec h2{scroll-margin-top:150px}
 .v-sub{margin:0;color:var(--crema-suave);max-width:56ch}
-.v-sec{margin-top:20px;background:var(--vidrio);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--linea);border-radius:18px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.v-sec{margin-top:16px;background:var(--vidrio);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--linea);border-radius:18px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .v-sec p{margin:0}
 .v-avance{display:grid;gap:8px}
 .v-avance-txt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:var(--crema-suave);font-weight:600}
@@ -177,17 +182,17 @@ body.con-barra{padding-bottom:104px}
 .progreso i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--oro),var(--oro-claro));transition:width .4s ease}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (min-width:600px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.stat{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:var(--vidrio-hondo);border:1px solid var(--linea-suave);min-width:0}
+.stat{display:grid;align-content:start;gap:2px;padding:12px;border-radius:12px;background:var(--vidrio-hondo);border:1px solid var(--linea-suave);min-width:0}
 .stat span{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--crema-suave)}
-.stat strong{font-weight:900;font-size:1.35rem;line-height:1.15;color:var(--crema);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat strong{font-weight:900;font-size:clamp(1.05rem,5.2vw,1.35rem);letter-spacing:-.01em;line-height:1.15;color:var(--crema);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .stat small{color:var(--crema-suave);font-size:.78rem}
-.mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
-.mn{font:inherit;display:grid;gap:2px;justify-items:center;padding:8px 4px;border-radius:10px;cursor:pointer;font-weight:800;font-size:1.05rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.mn{font:inherit;display:grid;gap:2px;justify-items:center;min-height:52px;padding:8px 2px;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-weight:800;font-size:1.05rem;line-height:1.1;font-variant-numeric:tabular-nums}
 .mn small{font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.mn.lib{background:rgba(251,243,226,.08);border:1px solid var(--linea-suave);color:var(--crema)}
+.mn.lib{background:transparent;border:2px dashed var(--crema-suave);color:var(--crema)}
 .mn.lib small{color:var(--crema-suave)}
-.mn.pend{background:transparent;border:2px solid var(--rojo-claro);color:var(--rojo-claro)}
-.mn.pag{background:var(--rojo);border:2px solid var(--rojo);color:#fff}
+.mn.pend{background:var(--ambar);border:2px solid var(--ambar);color:#2a1b11}
+.mn.pag{background:var(--verde-pag);border:2px solid var(--verde-pag);color:#fff}
 .mn:focus-visible{outline:3px solid var(--oro-claro);outline-offset:2px}
 .v-ley{justify-content:flex-start;margin:0}
 .tabla-wrap{position:relative;overflow-x:auto;border:1px solid var(--linea-suave);border-radius:12px;background:var(--vidrio-hondo)}
@@ -201,6 +206,32 @@ td small{display:block;color:var(--crema-suave);font-size:.84rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .copia{width:100%;min-height:140px;font:inherit;font-size:.9rem;padding:10px;border-radius:10px;border:1.5px solid var(--linea-suave);background:var(--vidrio-hondo);color:var(--crema)}
 .clave-form{max-width:360px}
+.v-herr{position:sticky;top:0;z-index:15;margin:16px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;padding:10px max(16px,env(safe-area-inset-left,0px));padding-top:max(10px,env(safe-area-inset-top,0px));background:rgba(23,17,12,.97);border-bottom:2px solid var(--oro);display:grid;gap:10px}
+.buscar{font:inherit;font-size:16px;width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--linea);background:#0f0b08;color:var(--crema)}
+.buscar:focus-visible{outline:3px solid var(--oro-claro);outline-offset:1px}
+.filtros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.filtro{font:inherit;font-size:.8rem;font-weight:800;min-height:44px;padding:4px 2px;border-radius:10px;border:2px solid var(--linea-suave);background:transparent;color:var(--crema);cursor:pointer;line-height:1.1;touch-action:manipulation}
+.filtro b{display:block;font-size:1rem;font-variant-numeric:tabular-nums}
+.filtro[aria-pressed="true"]{background:var(--oro-claro);border-color:var(--oro-claro);color:var(--tierra)}
+.filtro:focus-visible{outline:3px solid var(--oro-claro);outline-offset:2px}
+.lista{display:grid;gap:10px}
+.cc{display:grid;gap:8px;padding:14px;border-radius:14px;background:#120d09;border:1px solid var(--linea-suave);border-left:6px solid var(--ambar)}
+.cc.pag{border-left-color:var(--verde-pag)}
+.cc p{margin:0}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cc-num{font-weight:900;font-size:1.6rem;line-height:1;color:var(--oro-claro);font-variant-numeric:tabular-nums}
+.pill{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--ambar);color:#2a1b11;white-space:nowrap}
+.pill.pag{background:var(--verde-pag);color:#fff}
+.cc-nom{font-weight:800;font-size:1.12rem;line-height:1.25;overflow-wrap:anywhere}
+.cc-dato{color:var(--crema-suave);font-size:.9rem;overflow-wrap:anywhere}
+.cc-dato strong{color:var(--crema);font-weight:700}
+.cc-tel{color:var(--crema);font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums;text-decoration:none}
+.cc-acc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.btn-mini{min-height:46px;padding:0 10px;font-size:.92rem;border-radius:10px}
+.toggle{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:10px;border:2px solid var(--ambar);color:var(--ambar);font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.toggle input{width:22px;height:22px;margin:0;accent-color:var(--verde-pag)}
+.toggle.si{background:var(--verde-pag);border-color:var(--verde-pag);color:#fff}
+.v-cuenta{margin:0;color:var(--crema-suave);font-size:.9rem;font-weight:600}
 
 .pie{padding-block:40px 48px;display:grid;justify-items:center;gap:4px;text-align:center}
 .pie p{margin:0;max-width:56ch}
@@ -211,6 +242,7 @@ td small{display:block;color:var(--crema-suave);font-size:.84rem}
 
 .aviso{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:30;width:max-content;max-width:min(92vw,440px);padding:12px 18px;border-radius:12px;background:var(--crema);color:var(--tierra);font-weight:700;box-shadow:0 12px 30px -10px rgba(0,0,0,.7)}
 
+.v-sec{padding:16px}
 @media (max-width:380px){.fila{gap:6px}.barra-acc .btn-fantasma{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.butaca[aria-pressed="true"]{transform:none}}
 </style>
@@ -245,6 +277,8 @@ td small{display:block;color:var(--crema-suave);font-size:.84rem}
   // Panel
   var clave = '';
   var filas = [];
+  var filtro = 'todos';
+  var busca = '';
 
   /* ---------- Utilidades ---------- */
   function $(id) { return document.getElementById(id); }
@@ -351,7 +385,8 @@ td small{display:block;color:var(--crema-suave);font-size:.84rem}
         var cls = 'butaca' + (vend ? ' vendida' : '') + (mio ? ' mio' : '') + (cargado ? '' : ' cargando');
         var txt = !cargado ? 'cargando' : mio ? 'apartado por ti' : vend ? 'vendido' : s ? 'en tu selección' : 'disponible';
         html += '<button type="button" class="' + cls + '" data-n="' + esc(n) + '" aria-pressed="' + (s ? 'true' : 'false') + '"' +
-          (vend || !cargado ? ' aria-disabled="true"' : '') + ' aria-label="Número ' + esc(n) + ', ' + txt + '"><span class="num">' + esc(n) + '</span></button>';
+          (vend || !cargado ? ' aria-disabled="true"' : '') + ' aria-label="Número ' + esc(n) + ', ' + txt + '"><span class="num">' + esc(n) + '</span>' +
+          (cargado ? '<span class="est" aria-hidden="true">' + (mio ? 'Tuyo' : vend ? 'Vendido' : s ? 'Elegido' : 'Libre') + '</span>' : '') + '</button>';
       });
       html += '</div>';
     }
@@ -615,7 +650,7 @@ td small{display:block;color:var(--crema-suave);font-size:.84rem}
         '<h1>Panel del vendedor</h1>' +
         '<p class="v-sub">Aquí ves quién compró cada número. Solo entra quien tenga tu clave.</p>' +
         '<div class="acciones">' +
-          '<a class="btn btn-sec" href="/">← Página del bono</a>' +
+          '<a class="btn btn-sec" href="/">← Ver página</a>' +
           '<button type="button" class="btn btn-sec" data-acc="actualizar">Actualizar</button>' +
         '</div>' +
       '</section>' +
@@ -624,12 +659,17 @@ td small{display:block;color:var(--crema-suave);font-size:.84rem}
         '<div class="v-avance"><div class="v-avance-txt"><strong id="v-vendidos"></strong><span id="v-vendidos-txt"></span></div><div class="progreso"><i id="v-barra"></i></div></div>' +
         '<div class="stats" id="v-stats"></div>' +
       '</section>' +
+      '<div class="v-herr">' +
+        '<input type="search" class="buscar" id="v-buscar" placeholder="Buscar nombre, número o celular" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar comprador">' +
+        '<div class="filtros" id="v-filtros" role="group" aria-label="Filtrar"></div>' +
+      '</div>' +
       '<section class="v-sec" aria-labelledby="v-t2"><h2 id="v-t2">Números</h2>' +
+        '<ul class="leyenda v-ley"><li><i class="muestra pend"></i>Por cobrar</li><li><i class="muestra pag"></i>Pagado</li><li><i class="muestra lib"></i>Libre</li></ul>' +
         '<p class="nota">Toca un número vendido para ver sus datos, o uno libre para asignárselo a alguien.</p>' +
         '<div class="mapa" id="v-mapa"></div>' +
-        '<ul class="leyenda v-ley"><li><i class="muestra lib"></i>Libre</li><li><i class="muestra pend"></i>Vendido, por cobrar</li><li><i class="muestra pag"></i>Vendido y pagado</li></ul>' +
       '</section>' +
       '<section class="v-sec" aria-labelledby="v-t3"><h2 id="v-t3">Compradores</h2>' +
+        '<p class="v-cuenta" id="v-cuenta"></p>' +
         '<div id="v-tabla"></div>' +
         '<div class="acciones"><button type="button" class="btn btn-sec" data-acc="copiar-lista" id="v-copiar">Copiar lista</button></div>' +
         '<textarea class="copia" id="v-copia" readonly hidden aria-label="Lista de compradores para copiar"></textarea>' +
@@ -670,27 +710,73 @@ td small{display:block;color:var(--crema-suave);font-size:.84rem}
       stat('Recaudado', pesos(pag * valor), 'meta ' + pesos(total * valor)) +
       stat('Por cobrar', pesos((vend.length - pag) * valor));
 
-    $('v-mapa').innerHTML = NUMEROS.map(function (n) {
-      var f = filaDe(n);
-      var cls = !(f && f.nombre) ? 'lib' : (f.pagado ? 'pag' : 'pend');
-      var txt = cls === 'lib' ? 'Libre' : cls === 'pag' ? 'Pagado' : 'Por cobrar';
-      return '<button type="button" class="mn ' + cls + '" data-acc="mapa" data-num="' + esc(n) + '" aria-label="Número ' + esc(n) + ', ' + txt.toLowerCase() + '">' + esc(n) + '<small>' + txt + '</small></button>';
-    }).join('');
-
-    if (!vend.length) {
-      $('v-tabla').innerHTML = '<p class="vacio">Todavía no hay números vendidos. Cuando alguien aparte uno en la página, aparece aquí.</p>';
-    } else {
-      $('v-tabla').innerHTML = '<div class="tabla-wrap"><table><thead><tr><th>Número</th><th>Comprador</th><th>Celular</th><th>Pagó</th><th><span class="sr">Acción</span></th></tr></thead><tbody>' +
-        vend.map(function (f) {
-          return '<tr><td class="n">' + esc(f.numero) + '</td>' +
-            '<td>' + esc(f.nombre) + (f.nota ? '<small>' + esc(f.nota) + '</small>' : '') + (f.fecha ? '<small>' + esc(fechaCorta(f.fecha)) + '</small>' : '') + '</td>' +
-            '<td><span class="tel">' + esc(f.celular) + '</span></td>' +
-            '<td><input type="checkbox" data-pagado="' + esc(f.numero) + '"' + (f.pagado ? ' checked' : '') + ' aria-label="Pagó el ' + esc(f.numero) + '"></td>' +
-            '<td><button type="button" class="link" data-acc="mapa" data-num="' + esc(f.numero) + '">Ver</button></td></tr>';
-        }).join('') + '</tbody></table></div>';
-    }
+    renderListas();
     $('v-copiar').disabled = !vend.length;
     if (modal && modal.tipo === 'detalle' && !ocupado) renderModal();
+  }
+
+  function estadoDe(f) { return !(f && f.nombre) ? 'lib' : (f.pagado ? 'pag' : 'pend'); }
+
+  function coincide(n, f) {
+    var est = estadoDe(f);
+    if (filtro === 'cobrar' && est !== 'pend') return false;
+    if (filtro === 'pagados' && est !== 'pag') return false;
+    if (filtro === 'libres' && est !== 'lib') return false;
+    var q = busca.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    if (!q) return true;
+    var texto = (n + ' ' + (f ? f.nombre + ' ' + f.nota : '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    var dq = digitos(q);
+    return texto.indexOf(q) >= 0 || (dq.length >= 3 && f && digitos(f.celular).indexOf(dq) >= 0);
+  }
+
+  /** Other numbers bought by the same person (same phone, or same name when there is no phone). */
+  function otrosDe(f) {
+    var cel = digitos(f.celular), nom = String(f.nombre).trim().toLowerCase();
+    return filas.filter(function (o) {
+      if (!o.nombre || o.numero === f.numero) return false;
+      return cel.length >= 7 ? digitos(o.celular) === cel : String(o.nombre).trim().toLowerCase() === nom;
+    }).map(function (o) { return o.numero; });
+  }
+
+  function htmlTarjeta(f) {
+    var pag = f.pagado, wa = waNumero(f.celular), otros = otrosDe(f);
+    var tel = digitos(f.celular);
+    return '<article class="cc' + (pag ? ' pag' : '') + '">' +
+      '<div class="cc-top"><span class="cc-num">' + esc(f.numero) + '</span><span class="pill' + (pag ? ' pag' : '') + '">' + (pag ? 'Pagado' : 'Por cobrar') + '</span></div>' +
+      '<p class="cc-nom">' + esc(f.nombre) + '</p>' +
+      (f.celular ? '<p><a class="cc-tel" href="tel:' + esc(String(f.celular).replace(/[^\d+]/g, '')) + '">' + esc(f.celular) + '</a></p>' : '<p class="cc-dato">Sin celular</p>') +
+      (f.nota ? '<p class="cc-dato">' + esc(f.nota) + '</p>' : '') +
+      (otros.length ? '<p class="cc-dato">También tiene: <strong>' + otros.map(esc).join(', ') + '</strong> · Total ' + pesos((otros.length + 1) * valor) + '</p>' : '') +
+      '<div class="cc-acc">' +
+        '<label class="toggle' + (pag ? ' si' : '') + '"><input type="checkbox" data-pagado="' + esc(f.numero) + '"' + (pag ? ' checked' : '') + '>' + (pag ? 'Pagado' : 'Marcar como pagado') + '</label>' +
+        (wa ? '<a class="btn btn-mini btn-wa" href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp</a>'
+            : (tel.length >= 7 ? '<a class="btn btn-mini btn-sec" href="tel:' + esc(tel) + '">Llamar</a>' : '<span></span>')) +
+        '<button type="button" class="btn btn-mini btn-sec" data-acc="mapa" data-num="' + esc(f.numero) + '">Detalles</button>' +
+      '</div></article>';
+  }
+
+  function renderListas() {
+    if (!$('v-mapa')) return;
+    var cuenta = { todos: NUMEROS.length, cobrar: 0, pagados: 0, libres: 0 };
+    NUMEROS.forEach(function (n) { var e = estadoDe(filaDe(n)); cuenta[e === 'pend' ? 'cobrar' : e === 'pag' ? 'pagados' : 'libres']++; });
+    $('v-filtros').innerHTML = [['todos', 'Todos'], ['cobrar', 'Por cobrar'], ['pagados', 'Pagados'], ['libres', 'Libres']].map(function (x) {
+      return '<button type="button" class="filtro" data-acc="filtro" data-num="' + x[0] + '" aria-pressed="' + (filtro === x[0]) + '"><b>' + cuenta[x[0]] + '</b>' + x[1] + '</button>';
+    }).join('');
+
+    var visibles = NUMEROS.filter(function (n) { return coincide(n, filaDe(n)); });
+    $('v-mapa').innerHTML = visibles.length ? visibles.map(function (n) {
+      var cls = estadoDe(filaDe(n));
+      var txt = cls === 'lib' ? 'Libre' : cls === 'pag' ? 'Pagado' : 'Cobrar';
+      return '<button type="button" class="mn ' + cls + '" data-acc="mapa" data-num="' + esc(n) + '" aria-label="Número ' + esc(n) + ', ' + (cls === 'pend' ? 'por cobrar' : txt.toLowerCase()) + '">' + esc(n) + '<small>' + txt + '</small></button>';
+    }).join('') : '<p class="vacio">Ningún número coincide.</p>';
+
+    var compradores = visibles.map(filaDe).filter(function (f) { return f && f.nombre; });
+    var hay = filas.some(function (f) { return f.nombre; });
+    $('v-cuenta').textContent = hay ? compradores.length + ' ' + plural(compradores.length, 'número', 'números') + (busca || filtro !== 'todos' ? ' con este filtro' : ' vendidos') : '';
+    $('v-tabla').innerHTML = !hay
+      ? '<p class="vacio">Todavía no hay números vendidos. Cuando alguien aparte uno en la página, aparece aquí.</p>'
+      : compradores.length ? '<div class="lista">' + compradores.map(htmlTarjeta).join('') + '</div>'
+      : '<p class="vacio">' + (filtro === 'libres' ? 'Los números libres no tienen comprador. Tócalos en el mapa para asignarlos.' : 'Ningún comprador coincide con la búsqueda.') + '</p>';
   }
 
   function htmlModalDetalle(n) {
@@ -782,6 +868,7 @@ td small{display:block;color:var(--crema-suave);font-size:.84rem}
       case 'continuar': if (sel.size) abrirModal({ tipo: 'datos' }); break;
       case 'limpiar': sel.clear(); borrador = {}; renderButacas(); renderBarra(); break;
       case 'actualizar': cargarPanel(); aviso('Actualizando…'); break;
+      case 'filtro': filtro = num; renderListas(); break;
       case 'mapa':
         if (ocupado) break;
         var f = filaDe(num);
@@ -799,6 +886,10 @@ td small{display:block;color:var(--crema-suave);font-size:.84rem}
         });
         break;
     }
+  });
+
+  document.addEventListener('input', function (ev) {
+    if (ev.target && ev.target.id === 'v-buscar') { busca = ev.target.value; renderListas(); }
   });
 
   document.addEventListener('change', function (ev) {
